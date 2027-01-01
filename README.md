@@ -14,7 +14,7 @@ I'm **Süleyman Mercan**, an independent backend developer in Konya, Türkiye. I
 <p>
   <a href="https://github.com/slymanmrcan/slymanmrcan/actions/workflows/activity.yml">
     <picture>
-      <source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/slymanmrcan/slymanmrcan/profile-stats/activity-compact.svg">
+      <source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/slymanmrcan/slymanmrcan/profile-stats/activity-compact.svg">
       <img src="https://raw.githubusercontent.com/slymanmrcan/slymanmrcan/profile-stats/activity.svg" width="100%" alt="GitHub activity over the last 52 weeks, longest streak, active days, public non-fork repositories and stars. Refreshed daily.">
     </picture>
   </a>
@@ -23,19 +23,19 @@ I'm **Süleyman Mercan**, an independent backend developer in Konya, Türkiye. I
 ## Tools you can run
 
 <p>
-  <a href="https://github.com/slymanmrcan/sentinel"><img align="left" src="./assets/sentinel.svg" width="84" alt="Sentinel repository"></a>
+  <a href="https://github.com/slymanmrcan/sentinel"><img align="left" src="./assets/sentinel.svg" width="64" alt="Sentinel repository"></a>
   <a href="https://github.com/slymanmrcan/sentinel"><strong>Sentinel</strong></a> · Go + DuckDB<br>
   Monitor Linux hosts, Docker containers and systemd services. A single binary serves the dashboard and API, stores metrics and sends Telegram alerts.
 </p>
 
 <p>
-  <a href="https://github.com/slymanmrcan/shmate"><img align="left" src="./assets/shmate.svg" width="84" alt="shmate repository"></a>
+  <a href="https://github.com/slymanmrcan/shmate"><img align="left" src="./assets/shmate.svg" width="64" alt="shmate repository"></a>
   <a href="https://github.com/slymanmrcan/shmate"><strong>shmate</strong></a> · <a href="https://slymanmrcan.github.io/shmate/">Live demo ↗</a><br>
-  Check files, listening ports and memory in an SSH side panel without losing the command you’re typing.
+  Check files, listening ports and memory in a side panel over SSH. Close the panel and finish the command you were typing.
 </p>
 
 <p>
-  <a href="https://github.com/slymanmrcan/homesense-iot"><img align="left" src="./assets/homesense.svg" width="84" alt="HomeSense firmware"></a>
+  <a href="https://github.com/slymanmrcan/homesense-iot"><img align="left" src="./assets/homesense.svg" width="64" alt="HomeSense firmware"></a>
   <a href="https://github.com/slymanmrcan/homesense-iot"><strong>HomeSense</strong></a> · ESP32 + <a href="https://github.com/slymanmrcan/homesense-backend">.NET</a><br>
   Track temperature, humidity and pressure. The API filters out duplicate readings and sends an alert when a value crosses a threshold.
 </p>
@@ -53,7 +53,7 @@ The file panel follows the working directory as you move between folders.
 
 <p>
 <picture>
-  <source media="(max-width: 760px)" srcset="./assets/cloud-compact.svg">
+  <source media="(max-width: 980px)" srcset="./assets/cloud-compact.svg">
   <img src="./assets/cloud.svg" width="100%" alt="Oracle Cloud, AWS, Google Cloud, Cloudflare, Ubuntu, Docker, Nginx, Terraform, Ansible, GitHub Actions, Prometheus, Grafana, C#, .NET Core, Go, PostgreSQL, Redis, DuckDB, TypeScript and React.">
 </picture>
 </p>
