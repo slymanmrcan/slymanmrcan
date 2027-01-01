@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="68" viewBox="0 0 84 68">
+  <title>shmate · SSH terminal</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .cursor { animation: type 1.6s steps(2, jump-none) infinite }
+      @keyframes type { to { opacity:.15 } }
+    }
+  </style>
+  <rect width="68" height="68" rx="14" fill="#151432"/>
+  <g fill="none" stroke="#ae99ff" stroke-width="2">
+    <rect x="11" y="14" width="46" height="40" rx="6"/>
+    <path d="M11 25h46M17 20h2m3 0h2m3 0h2"/>
+    <path d="m21 33 7 6-7 6" stroke-width="3.5"/>
+    <path class="cursor" d="M34 45h12" stroke-width="3.5"/>
+  </g>
+</svg>

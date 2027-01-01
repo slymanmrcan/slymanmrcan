@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="68" viewBox="0 0 84 68">
+  <title>HomeSense · ESP32 sensor</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .signal { animation: send 2.8s ease-out infinite }
+      .outer { animation-delay:.45s }
+      @keyframes send { 0%,100% { opacity:.25 } 45% { opacity:1 } }
+    }
+  </style>
+  <rect width="68" height="68" rx="14" fill="#211330"/>
+  <g fill="none" stroke="#ff81bd" stroke-linecap="round" stroke-width="3">
+    <path class="signal outer" d="M13 20q21-18 42 0"/>
+    <path class="signal" d="M20 27q14-13 28 0"/>
+    <path d="M29 45V33a5 5 0 0 1 10 0v12a8 8 0 1 1-10 0Z"/>
+    <path d="M34 40v11m11-15h5m-5 6h3"/>
+  </g>
+  <circle cx="34" cy="51" r="4" fill="#ff81bd"/>
+</svg>

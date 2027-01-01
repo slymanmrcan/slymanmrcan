@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="68" viewBox="0 0 84 68">
+  <title>Sentinel · Linux monitoring</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .scan { transform-origin:34px 34px; animation: sweep 5s linear infinite }
+      @keyframes sweep { to { transform:rotate(360deg) } }
+    }
+  </style>
+  <rect width="68" height="68" rx="14" fill="#0c1630"/>
+  <g fill="none" stroke="#387999">
+    <circle cx="34" cy="34" r="23"/><circle cx="34" cy="34" r="13"/>
+    <path d="M34 7v54M7 34h54" stroke-dasharray="2 2"/>
+  </g>
+  <g class="scan">
+    <path d="M34 34V11a23 23 0 0 1 17.6 8.2Z" fill="#60efff" opacity=".34"/>
+    <path d="m34 34 17.6-14.8" stroke="#60efff" stroke-width="2"/>
+  </g>
+  <g fill="#60efff"><circle cx="34" cy="34" r="3"/><circle cx="22" cy="23" r="3"/><circle cx="43" cy="41" r="2.5"/></g>
+</svg>
