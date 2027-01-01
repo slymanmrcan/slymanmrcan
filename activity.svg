@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" font-family="Arial,Helvetica,sans-serif" fill="#f4f8ff">
+  <title>GitHub activity · 02 Jan 2026 – 31 Dec 2026</title>
+  <desc>1,826 contributions, longest streak of 18 days. 39 public non-fork repositories with 25 stars. Contributions per week, oldest first: 13, 18, 21, 19, 58, 45, 19, 26, 41, 22, 35, 21, 13, 13, 65, 41, 28, 17, 61, 48, 8, 0, 0, 8, 30, 5, 2, 26, 13, 37, 55, 2, 12, 52, 55, 3, 13, 33, 11, 36, 28, 4, 22, 76, 21, 49, 97, 86, 53, 161, 103, 101.</desc>
+  <defs>
+    <linearGradient id="sky"><stop stop-color="#0d142e"/><stop offset="1" stop-color="#15112a"/></linearGradient>
+    <linearGradient id="bar" x2="0" y2="1"><stop stop-color="#51f7ff"/><stop offset=".48" stop-color="#578bfc"/><stop offset="1" stop-color="#845bff" stop-opacity=".36"/></linearGradient>
+    <linearGradient id="peak" x2="0" y2="1"><stop stop-color="#ffca81"/><stop offset=".35" stop-color="#ff609e"/><stop offset="1" stop-color="#bf54f3" stop-opacity=".5"/></linearGradient>
+    <pattern id="lines" width="1" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h1" stroke="#0c1229" stroke-opacity=".56" stroke-width="2"/></pattern>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse { animation: light 3s ease-in-out infinite alternate }
+      @keyframes light { to { opacity:.45 } }
+    }
+  </style>
+  <rect width="100%" height="100%" rx="22" fill="url(#sky)"/>
+  <g transform="translate(46.0 34)">
+    <path d="M1 13h6l4-10 6 19 4-9h6" fill="none" stroke="#62f5ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="38" y="22" fill="#cbd6ee" font-size="25">Contributions</text>
+    <text y="87" fill="#62f5ff" font-size="58" font-weight="700" letter-spacing="-2">1,826</text>
+  </g>
+  <g transform="translate(327.0 34)">
+    <path d="M16 1 4 15h9l-2 10 13-15h-9z" fill="none" stroke="#b09aff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="38" y="22" fill="#cbd6ee" font-size="25">Best streak (days)</text>
+    <text y="87" fill="#b09aff" font-size="58" font-weight="700" letter-spacing="-2">18</text>
+  </g>
+  <g transform="translate(608.0 34)">
+    <path d="M5 21V5q0-3 3-3h14v18H8a3 3 0 0 0 0 6h14M10 7h7" fill="none" stroke="#ff7ac8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="38" y="22" fill="#cbd6ee" font-size="25">Original repos</text>
+    <text y="87" fill="#ff7ac8" font-size="58" font-weight="700" letter-spacing="-2">39</text>
+  </g>
+  <g transform="translate(889.0 34)">
+    <path d="m14 1 4 8 9 1-7 7 2 9-8-5-8 5 2-9-7-7 9-1z" fill="none" stroke="#ffbc73" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="38" y="22" fill="#cbd6ee" font-size="25">Stars earned</text>
+    <text y="87" fill="#ffbc73" font-size="58" font-weight="700" letter-spacing="-2">25</text>
+  </g>
+  <path d="M46 141H1154" stroke="#434164"/>
+  <text x="46" y="186" font-size="23" font-weight="700">Weekly contributions</text>
+  <text x="1154" y="186" text-anchor="end" font-size="22" fill="#ffb49a">Peak · 161</text>
+  <path d="M46 334H1154" stroke="#343858"/>
+  <path d="M46 279H1154" stroke="#343858"/>
+  <path d="M46 224H1154" stroke="#343858"/>
+  <rect x="46.00" y="325" width="15.55" height="9" rx="2" fill="url(#bar)"/>
+  <rect x="67.31" y="322" width="15.55" height="12" rx="2" fill="url(#bar)"/>
+  <rect x="88.62" y="320" width="15.55" height="14" rx="2" fill="url(#bar)"/>
+  <rect x="109.92" y="321" width="15.55" height="13" rx="2" fill="url(#bar)"/>
+  <rect x="131.23" y="294" width="15.55" height="40" rx="2" fill="url(#bar)"/>
+  <rect x="152.54" y="303" width="15.55" height="31" rx="2" fill="url(#bar)"/>
+  <rect x="173.85" y="321" width="15.55" height="13" rx="2" fill="url(#bar)"/>
+  <rect x="195.15" y="316" width="15.55" height="18" rx="2" fill="url(#bar)"/>
+  <rect x="216.46" y="306" width="15.55" height="28" rx="2" fill="url(#bar)"/>
+  <rect x="237.77" y="319" width="15.55" height="15" rx="2" fill="url(#bar)"/>
+  <rect x="259.08" y="310" width="15.55" height="24" rx="2" fill="url(#bar)"/>
+  <rect x="280.38" y="320" width="15.55" height="14" rx="2" fill="url(#bar)"/>
+  <rect x="301.69" y="325" width="15.55" height="9" rx="2" fill="url(#bar)"/>
+  <rect x="323.00" y="325" width="15.55" height="9" rx="2" fill="url(#bar)"/>
+  <rect x="344.31" y="290" width="15.55" height="44" rx="2" fill="url(#bar)"/>
+  <rect x="365.62" y="306" width="15.55" height="28" rx="2" fill="url(#bar)"/>
+  <rect x="386.92" y="315" width="15.55" height="19" rx="2" fill="url(#bar)"/>
+  <rect x="408.23" y="322" width="15.55" height="12" rx="2" fill="url(#bar)"/>
+  <rect x="429.54" y="292" width="15.55" height="42" rx="2" fill="url(#bar)"/>
+  <rect x="450.85" y="301" width="15.55" height="33" rx="2" fill="url(#bar)"/>
+  <rect x="472.15" y="329" width="15.55" height="5" rx="2" fill="url(#bar)"/>
+  <rect x="536.08" y="329" width="15.55" height="5" rx="2" fill="url(#bar)"/>
+  <rect x="557.38" y="314" width="15.55" height="20" rx="2" fill="url(#bar)"/>
+  <rect x="578.69" y="330" width="15.55" height="4" rx="2" fill="url(#bar)"/>
+  <rect x="600.00" y="330" width="15.55" height="4" rx="2" fill="url(#bar)"/>
+  <rect x="621.31" y="316" width="15.55" height="18" rx="2" fill="url(#bar)"/>
+  <rect x="642.62" y="325" width="15.55" height="9" rx="2" fill="url(#bar)"/>
+  <rect x="663.92" y="309" width="15.55" height="25" rx="2" fill="url(#bar)"/>
+  <rect x="685.23" y="296" width="15.55" height="38" rx="2" fill="url(#bar)"/>
+  <rect x="706.54" y="330" width="15.55" height="4" rx="2" fill="url(#bar)"/>
+  <rect x="727.85" y="326" width="15.55" height="8" rx="2" fill="url(#bar)"/>
+  <rect x="749.15" y="298" width="15.55" height="36" rx="2" fill="url(#bar)"/>
+  <rect x="770.46" y="296" width="15.55" height="38" rx="2" fill="url(#bar)"/>
+  <rect x="791.77" y="330" width="15.55" height="4" rx="2" fill="url(#bar)"/>
+  <rect x="813.08" y="325" width="15.55" height="9" rx="2" fill="url(#bar)"/>
+  <rect x="834.38" y="311" width="15.55" height="23" rx="2" fill="url(#bar)"/>
+  <rect x="855.69" y="326" width="15.55" height="8" rx="2" fill="url(#bar)"/>
+  <rect x="877.00" y="309" width="15.55" height="25" rx="2" fill="url(#bar)"/>
+  <rect x="898.31" y="315" width="15.55" height="19" rx="2" fill="url(#bar)"/>
+  <rect x="919.62" y="330" width="15.55" height="4" rx="2" fill="url(#bar)"/>
+  <rect x="940.92" y="319" width="15.55" height="15" rx="2" fill="url(#bar)"/>
+  <rect x="962.23" y="282" width="15.55" height="52" rx="2" fill="url(#bar)"/>
+  <rect x="983.54" y="320" width="15.55" height="14" rx="2" fill="url(#bar)"/>
+  <rect x="1004.85" y="301" width="15.55" height="33" rx="2" fill="url(#bar)"/>
+  <rect x="1026.15" y="268" width="15.55" height="66" rx="2" fill="url(#bar)"/>
+  <rect x="1047.46" y="275" width="15.55" height="59" rx="2" fill="url(#bar)"/>
+  <rect x="1068.77" y="298" width="15.55" height="36" rx="2" fill="url(#bar)"/>
+  <rect x="1090.08" y="224" width="15.55" height="110" rx="2" fill="url(#peak)"/>
+  <rect x="1111.38" y="264" width="15.55" height="70" rx="2" fill="url(#bar)"/>
+  <rect x="1132.69" y="265" width="15.55" height="69" rx="2" fill="url(#bar)"/>
+  <rect x="46" y="224" width="1108" height="110" fill="url(#lines)"/>
+  <circle class="pulse" cx="51" cy="361" r="5" fill="#62f5ff"/>
+  <text x="67" y="369" fill="#cbd6ee" font-size="21">02 Jan 2026 – 31 Dec 2026</text>
+  <text x="1154" y="369" fill="#cbd6ee" font-size="21" text-anchor="end">216 active days</text>
+</svg>
