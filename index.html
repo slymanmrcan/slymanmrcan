@@ -1,714 +1,354 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Suleyman Mercan | Backend + DevOps</title>
-  <meta name="description" content="Suleyman Mercan personal page. Backend and DevOps focused engineer. .NET Core, Go, React, Docker, CI/CD." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Süleyman Mercan · Backend Developer</title>
+  <meta name="description" content="Süleyman Mercan’ın .NET ve Go projeleri, Linux araçları ve açık kaynak katkıları. Sentinel, shmate ve HomeSense kaynak kodları, demolar ve CV.">
+  <meta name="theme-color" content="#f8f7f1">
+  <link rel="icon" type="image/png" href="assets/sm-dark.png">
+  <link rel="icon" type="image/png" href="assets/sm-light.png" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0b0e;
-      --surface: #f6f3eb;
-      --ink: #0d1117;
-      --ink-soft: #28313a;
-      --line: #111111;
-      --accent: #ff4d21;
-      --accent-dark: #d13610;
-      --warn: #ffd447;
-      --mono: "JetBrains Mono", monospace;
-      --sans: "Sora", sans-serif;
-      --display: "Bebas Neue", sans-serif;
-      --radius: 16px;
-      --shadow: 8px 8px 0 #111;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100dvh;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(255, 77, 33, 0.2), transparent 38%),
-        radial-gradient(circle at 85% 85%, rgba(255, 212, 71, 0.18), transparent 35%),
-        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 20px),
-        var(--bg);
+      --paper: #f8f7f1;
+      --ink: #181a19;
+      --muted: #53564f;
+      --rule: #cbcbbf;
+      --accent: #ff602b;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --sans: "Sora", Arial, sans-serif;
+      font: 16px/1.65 var(--sans);
       color: var(--ink);
-      font-family: var(--sans);
-      padding: 16px;
+      background: var(--paper);
+      scroll-padding-top: 24px;
     }
-
-    .noise {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.1;
-      background-image: radial-gradient(#fff 0.4px, transparent 0.4px);
-      background-size: 4px 4px;
-      z-index: 0;
+    * { box-sizing: border-box; }
+    body, h1, h2, h3, p, ul { margin: 0; }
+    body { width: min(1160px, 91%); margin-inline: auto; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+    :is(a, summary):focus-visible { outline: 3px solid #1758b8; outline-offset: 5px; }
+    ::selection { background: #ffc09f; color: #141512; }
+    .icon { width: 1.22em; height: 1.22em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .row, nav, .brand, .button, .actions, .label, .project-links, summary, footer {
+      display: flex; align-items: center;
     }
-
-    .board {
-      position: relative;
-      z-index: 1;
-      width: min(1140px, 100%);
-      margin: 0 auto;
-      border: 3px solid var(--line);
-      border-radius: 20px;
-      background: var(--surface);
-      padding: 18px;
-      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
+    .row, footer, summary { justify-content: space-between; gap: 20px; }
+    .row, .actions, .project-links, footer { flex-wrap: wrap; }
+    .inline { display: inline-flex; align-items: center; gap: 6px; }
+    .skip { position: absolute; top: -100px; background: white; padding: 12px; }
+    .skip:focus { top: 12px; }
+    .masthead { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; padding-block: 22px; border-bottom: 1.5px solid; }
+    .brand { justify-self: start; gap: 13px; font: 600 .9rem var(--mono); letter-spacing: -.04em; text-decoration: none; }
+    .brand img { margin: -9px; }
+    nav { gap: clamp(20px, 2.8vw, 44px); }
+    nav a { font-size: .91rem; font-weight: 500; text-decoration: none; }
+    nav a:hover, footer a:hover { text-decoration-line: underline; }
+    .button {
+      gap: 12px; justify-content: center; min-height: 48px; padding: 11px 20px;
+      border: 1.5px solid var(--ink); border-radius: 8px; color: var(--ink);
+      font-size: .91rem; font-weight: 600; text-decoration: none;
     }
-
-    .stamp {
-      position: absolute;
-      top: 18px;
-      right: -68px;
-      transform: rotate(24deg);
-      border: 2px solid #5b1808;
-      background: var(--accent);
-      color: #fff;
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 7px 76px;
-      z-index: 3;
+    .github { justify-self: end; min-height: 40px; padding: 7px 14px; gap: 8px; }
+    .primary { background: var(--accent); box-shadow: 3px 3px 0 var(--ink); }
+    .button:hover { color: white; background: var(--ink); box-shadow: none; }
+    .hero { display: grid; grid-template-columns: 1fr 46%; align-items: center; padding: clamp(42px, 5vw, 76px) 0; }
+    .label, .meta, .eyeline { font: 600 .78rem/1.55 var(--mono); }
+    .label, .eyeline { gap: 12px; letter-spacing: .075em; text-transform: uppercase; }
+    .label::before { content: ""; width: 11px; height: 11px; background: var(--accent); border: 1px solid var(--ink); }
+    .location { border-left: 1px solid #a8aaa2; color: var(--muted); padding-left: 12px; }
+    h1 { margin: 22px 0 24px -.055em; font-size: clamp(4.1rem, 8vw, 6.75rem); line-height: .99; letter-spacing: -.055em; }
+    h1 span, h2 span { color: var(--accent); }
+    .intro { max-width: 52ch; font-size: clamp(1rem, 1.38vw, 1.15rem); color: #3e413d; }
+    .intro strong { color: var(--ink); font-weight: 600; }
+    .actions { gap: 18px; margin-top: 30px; }
+    .actions .inline { margin-left: 5px; font-size: .9rem; font-weight: 600; }
+    /* Show just the right-hand 520 units of the shared README banner. */
+    .illustration {
+      width: 100%;
+      aspect-ratio: 520 / 420;
+      background: url("assets/profile.svg") right center / auto 100% no-repeat;
     }
-
-    .panel {
-      border: 3px solid var(--line);
-      border-radius: var(--radius);
-      background: #fff;
-      box-shadow: var(--shadow);
-      animation: rise 0.42s ease both;
-      animation-delay: var(--d, 0s);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .hero-main {
-      padding: 18px;
-      background:
-        linear-gradient(0deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)),
-        repeating-linear-gradient(90deg, rgba(17, 17, 17, 0.08) 0 1px, transparent 1px 24px);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-main::after {
-      content: "";
-      position: absolute;
-      width: 210px;
-      height: 210px;
-      border-radius: 999px;
-      top: -120px;
-      right: -90px;
-      background: radial-gradient(circle, rgba(255, 77, 33, 0.28), transparent 70%);
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      border: 2px solid var(--line);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      padding: 4px 10px;
-      margin-bottom: 10px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .title {
-      font-family: var(--display);
-      font-size: clamp(2.4rem, 7vw, 5rem);
-      line-height: 0.9;
-      text-transform: uppercase;
-      color: var(--ink);
-      letter-spacing: 0.02em;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      color: var(--ink-soft);
-      font-size: 0.97rem;
-      max-width: 700px;
-      margin-bottom: 11px;
-      font-weight: 600;
-    }
-
-    .ticker {
-      border: 2px solid var(--line);
-      border-radius: 12px;
-      background: #111;
-      color: #f8f8f8;
-      overflow: hidden;
-      padding: 6px 0;
-    }
-
-    .ticker span {
-      display: inline-block;
-      white-space: nowrap;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      padding-left: 100%;
-      animation: scroll 16s linear infinite;
-    }
-
-    .hero-side {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      background: #fef4ef;
-    }
-
-    .fact {
-      border: 2px solid var(--line);
-      border-radius: 10px;
-      background: #fff;
-      padding: 10px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .fact-k {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: #5b646c;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .fact-v {
-      font-size: 0.83rem;
-      font-weight: 700;
-      text-align: right;
-    }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn {
-      border: 2px solid var(--line);
-      background: #fff;
-      border-radius: 999px;
-      padding: 5px 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      transition: transform 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translate(-2px, -2px);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: 12px;
-    }
-
-    .col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .section {
-      padding: 14px;
-    }
-
-    .section h2 {
-      font-family: var(--display);
-      font-size: 1.6rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 9px;
-    }
-
-    .about {
-      color: #2f3842;
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-
-    .console {
-      margin-top: 10px;
-      border: 2px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #0f1823;
-      color: #d8f0ff;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-    }
-
-    .console-head {
-      background: #0a1018;
-      border-bottom: 2px solid #1d344f;
-      padding: 6px 9px;
-      color: #90c2ff;
-    }
-
-    .console-body {
-      padding: 8px 9px;
-      line-height: 1.6;
-    }
-
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .job {
-      border: 2px solid var(--line);
-      border-left-width: 7px;
-      border-radius: 10px;
-      background: #fff;
-      padding: 10px;
-    }
-
-    .job.one { border-left-color: var(--accent); }
-    .job.two { border-left-color: var(--warn); }
-
-    .job h3 {
-      font-size: 0.9rem;
-      margin-bottom: 3px;
-    }
-
-    .job small {
-      display: block;
-      color: #5b6671;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      margin-bottom: 5px;
-    }
-
-    .job p {
-      font-size: 0.82rem;
-      color: #2f3d4a;
-      line-height: 1.5;
-    }
-
-    .project {
-      border: 2px solid var(--line);
-      border-radius: 11px;
-      background: #fff;
-      padding: 10px;
-      margin-bottom: 9px;
-      position: relative;
-    }
-
-    .project:last-child {
-      margin-bottom: 0;
-    }
-
-    .project::before {
-      content: "";
-      position: absolute;
-      top: -7px;
-      left: 14px;
-      width: 34px;
-      height: 10px;
-      background: #ffd6c8;
-      border: 1px solid #b16c57;
-      transform: rotate(-4deg);
-    }
-
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      align-items: baseline;
-      margin-bottom: 6px;
-    }
-
-    .project-name {
-      font-weight: 800;
-      font-size: 0.88rem;
-    }
-
-    .project-state {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 2px 7px;
-      font-family: var(--mono);
-      font-size: 0.64rem;
-      background: #fff4df;
-    }
-
-    .project p {
-      font-size: 0.8rem;
-      color: #324454;
-      line-height: 1.5;
-      margin-bottom: 6px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .chip {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: #fff;
-      padding: 2px 8px;
-      font-family: var(--mono);
-      font-size: 0.64rem;
-    }
-
-    .radar {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .bar-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .bar-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: #2d3c4a;
-      font-weight: 700;
-    }
-
-    .bar-head span:last-child {
-      font-family: var(--mono);
-      font-size: 0.64rem;
-      color: #5a6672;
-    }
-
-    .bar {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: #fff;
-      height: 10px;
-      overflow: hidden;
-    }
-
-    .bar i {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--warn) 55%, #fefefe 100%);
-      animation: fill 1.05s ease;
-    }
-
-    .tag-wall {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .tag {
-      border: 2px solid var(--line);
-      border-radius: 10px;
-      background: #fff;
-      padding: 5px 9px;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      transform: rotate(var(--r));
-      box-shadow: 2px 2px 0 rgba(17, 17, 17, 0.18);
-    }
-
-    .tag:nth-child(odd) {
-      background: #fff5eb;
-    }
-
-    .tag:nth-child(3n) {
-      background: #fdf2cc;
-    }
-
-    .contact {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .contact li {
-      border: 2px solid var(--line);
-      border-radius: 10px;
-      background: #fff;
-      padding: 8px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: #2f3f4c;
-    }
-
-    .contact strong {
-      font-family: var(--mono);
-      font-size: 0.66rem;
-      color: #667582;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    footer {
-      margin-top: 14px;
-      border: 2px solid var(--line);
-      border-radius: 11px;
-      background: #fff;
-      box-shadow: var(--shadow);
-      padding: 9px 11px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: #3d4f5f;
-    }
-
-    @keyframes scroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-100%); }
-    }
-
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fill {
-      from { width: 0; }
-    }
-
+    section { padding-block: 52px; border-top: 1.5px solid; }
+    h2 { font-size: clamp(2rem, 3.7vw, 3.15rem); line-height: 1.14; letter-spacing: -.045em; }
+    h3 { font-size: 1.12rem; line-height: 1.35; letter-spacing: -.035em; }
+    .section-head { margin-bottom: 32px; }
+    .section-head .inline, .project-links, .more a { font-size: .875rem; font-weight: 600; }
+    .featured { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .project { background: #fffefa; display: flex; flex-direction: column; padding: clamp(19px, 2vw, 30px); border: 1.5px solid; border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); }
+    .project h3 { margin: 24px 0 10px; font-size: 1.75rem; letter-spacing: -.055em; }
+    .project p, .more p, .item p { color: var(--muted); font-size: .95rem; }
+    .project p { margin-bottom: 28px; }
+    .project-links { gap: 12px 22px; margin-top: auto; }
+    .project .mark { width: 46px; height: 46px; padding: 9px; border: 1.5px solid; border-radius: 9px; background: #ff8459; }
+    .project:nth-child(2) .mark { background: #b6d5fb; }
+    .project:nth-child(3) .mark { background: #ffda72; }
+    .meta, .eyeline { color: var(--muted); }
+    .project .meta { text-align: right; }
+    .story { margin: 28px 0 10px; padding: 30px; border-radius: 12px; background: var(--ink); color: var(--paper); display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 36px; }
+    .story h3 { font-size: clamp(1.4rem, 2.3vw, 2rem); letter-spacing: -.045em; line-height: 1.22; }
+    .story .eyeline { color: #ff945f; margin-bottom: 10px; }
+    .story p { color: #e0dfd8; font-size: .96rem; }
+    .story strong { color: white; }
+    details { margin-top: 24px; }
+    summary { list-style: none; cursor: pointer; font-weight: 600; padding: 10px 0; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font: 500 1.5rem/1 var(--mono); }
+    details[open] summary::after { content: "−"; }
+    summary:hover { text-decoration: underline 2px var(--accent); text-underline-offset: 4px; }
+    .more { list-style: none; padding: 12px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 44px; }
+    .more li { padding: 20px 0; border-top: 1px solid var(--rule); }
+    .more h3 { margin-bottom: 6px; }
+    .more a { margin-top: 12px; }
+    .split { display: grid; grid-template-columns: 34% minmax(0, 1fr); gap: 36px; }
+    .item + .item { border-top: 1px solid var(--rule); padding-top: 24px; margin-top: 24px; }
+    .item p { margin-top: 8px; max-width: 70ch; }
+    .item .row { gap: 6px 14px; }
+    .item h3 a { text-decoration: none; }
+    .item h3 a:hover { text-decoration-line: underline; }
+    .contact { padding-bottom: 58px; }
+    .contact .inline { font-size: clamp(1.08rem, 2.6vw, 2.1rem); letter-spacing: -.045em; font-weight: 600; }
+    .contact .button { gap: 10px; }
+    footer { font: 500 .8rem var(--mono); padding: 23px 0; border-top: 1.5px solid; }
+    footer a { text-decoration: none; }
     @media (max-width: 960px) {
-      .hero,
-      .grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .stamp {
-        right: -84px;
-      }
+      .hero { grid-template-columns: 58% 42%; }
+      .actions { gap: 12px; }
+      .actions .button { padding-inline: 14px; }
+      .actions .inline { margin: 0; }
+      .featured { grid-template-columns: 1fr; }
+      .project { display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 12px 24px; }
+      .project .row { grid-column: 1; justify-content: flex-start; gap: 12px; }
+      .project h3 { margin: 0; }
+      .project p { grid-column: 2; grid-row: 1; margin: 0; }
+      .project .project-links { grid-column: 2; }
+      .split { grid-template-columns: 29% minmax(0, 1fr); }
     }
-
+    @media (max-width: 820px) {
+      .masthead { grid-template-columns: 1fr auto; gap: 19px; padding: 17px 0; }
+      nav { grid-row: 2; grid-column: 1/-1; justify-content: space-between; gap: 8px; }
+      .hero { grid-template-columns: 1fr; padding: 40px 0 24px; }
+      h1 { font-size: clamp(3.25rem, 14.6vw, 6.3rem); margin-block: 18px; }
+      .intro { max-width: 58ch; }
+      .illustration { width: min(94%, 385px); margin: 24px auto 0; }
+      .split, .story { grid-template-columns: 1fr; gap: 24px; }
+      section { padding-block: 36px; }
+      .contact { padding-bottom: 40px; }
+    }
     @media (max-width: 620px) {
-      body {
-        padding: 8px;
-      }
-
-      .board {
-        padding: 10px;
-      }
-
-      .title {
-        font-size: 2.2rem;
-      }
-
-      .stamp {
-        top: 12px;
-        font-size: 0.62rem;
-        padding: 5px 62px;
-      }
+      body { width: calc(100% - 36px); }
+      .brand { gap: 10px; font-size: .84rem; }
+      .brand img { width: 52px; height: 52px; margin: -8px; }
+      .github { padding: 6px 10px; font-size: .82rem; gap: 6px; }
+      nav a { font-size: clamp(.72rem, 3.35vw, .88rem); }
+      .label { font-size: clamp(.63rem, 2.8vw, .76rem); gap: 9px; }
+      .location { padding-left: 9px; }
+      .actions { margin-top: 24px; }
+      .actions .button, .actions .inline { font-size: .84rem; gap: 6px; }
+      .actions .button { padding: 9px 12px; min-height: 44px; }
+      .section-head { margin-bottom: 24px; gap: 10px; }
+      .featured, .more { grid-template-columns: minmax(0, 1fr); }
+      .project { display: flex; align-items: stretch; gap: 0; padding: 22px; }
+      .project .row { justify-content: space-between; }
+      .project h3 { margin: 20px 0 8px; }
+      .project p { margin-bottom: 20px; }
+      .story { padding: 22px; gap: 16px; }
+      footer { gap: 12px; }
+    }
+    @media (max-width: 380px) {
+      .actions { gap: 10px; }
+      .actions .button, .actions .inline { font-size: .76rem; gap: 4px; }
+      .actions .button { padding-inline: 9px; }
+      .actions .button .icon { display: none; }
     }
   </style>
 </head>
-<body>
-  <div class="noise"></div>
+<body id="top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.26.8-.57v-2.2c-3.24.72-3.92-1.37-3.92-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.09-.71.09-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.47.11-3.08 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.81 0c2.22-1.51 3.2-1.2 3.2-1.2.63 1.61.23 2.79.11 3.08.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.22c0 .31.21.68.8.57A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <a href="#main" class="skip">İçeriğe geç</a>
+  <header class="masthead">
+    <a href="#top" class="brand"><img src="assets/sm-dark.png" width="60" height="60" alt="">@slymanmrcan</a>
+    <nav aria-label="Ana menü">
+      <a href="#projects">Projeler</a>
+      <a href="#experience">Deneyim</a>
+      <a href="#opensource">Açık kaynak</a>
+      <a href="#contact">İletişim</a>
+    </nav>
+    <a class="button github" href="https://github.com/slymanmrcan"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>GitHub<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </header>
 
-  <main class="board">
-    <div class="stamp">backend + devops</div>
+  <main id="main">
+    <div class="hero">
+      <div>
+        <div class="label">Backend Developer <span class="location">Konya, Türkiye</span></div>
+        <h1>Süleyman<br>Mercan<span>.</span></h1>
+        <p class="intro"><strong>C# ve ASP.NET Core</strong> ile işletmeler ve eğitim kurumları için API’ler geliştiriyorum. <strong>Go</strong> ile Linux sunucuları için izleme ve terminal araçları yazıyorum.</p>
+        <div class="actions">
+          <a class="button primary" href="https://suleymanmercan.is-a.dev/">Portföyüm <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button" href="https://suleymanmercan.is-a.dev/cv/">Dijital CV <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="inline" href="https://suleymanmercan.is-a.dev/cv/public/cv.pdf"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>CV (PDF)</a>
+        </div>
+      </div>
+      <div class="illustration" aria-hidden="true"></div>
+    </div>
 
-    <header class="hero">
-      <section class="panel hero-main" style="--d: 0.02s;">
-        <span class="eyebrow">Suleyman Mercan / Turkey</span>
-        <h1 class="title">Backend Engineer<br />with DevOps DNA</h1>
-        <p class="subtitle">.NET Core APIs, Go services, React support layer, Docker, CI/CD, Linux operations</p>
-        <div class="ticker"><span>building reliable systems - reducing deployment friction - keeping operations predictable - building reliable systems - reducing deployment friction - keeping operations predictable - </span></div>
-      </section>
-
-      <aside class="panel hero-side" style="--d: 0.08s;">
-        <div class="fact">
-          <span class="fact-k">Location</span>
-          <span class="fact-v">Turkey</span>
-        </div>
-        <div class="fact">
-          <span class="fact-k">Focus</span>
-          <span class="fact-v">Backend + DevOps</span>
-        </div>
-        <div class="fact">
-          <span class="fact-k">Open to</span>
-          <span class="fact-v">Backend / DevOps roles</span>
-        </div>
-        <div class="links">
-          <a class="btn" href="https://github.com/slymanmrcan" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn" href="https://linkedin.com/in/slymanmrcan" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="btn" href="mailto:slymanmrcan@gmail.com">E-mail</a>
-        </div>
-      </aside>
-    </header>
-
-    <section class="grid">
-      <div class="col">
-        <article class="panel section" style="--d: 0.12s;">
-          <h2>Profile</h2>
-          <p class="about">
-            API tasarimi, veri katmani ve deployment surecini birlikte dusunen bir yaklasimla calisiyorum.
-            Kod kalitesi kadar operasyonel sureklilige de odaklaniyorum; hedefim kolay deploy edilen ve kolay izlenen sistemler kurmak.
-          </p>
-          <div class="console">
-            <div class="console-head">runtime/status.log</div>
-            <div class="console-body">
-              > role: backend + devops engineer<br />
-              > timezone: Europe/Istanbul<br />
-              > priorities: reliability, automation, maintainability
-            </div>
+    <section id="projects">
+      <div class="row section-head">
+        <h2>Seçili projeler<span>.</span></h2>
+        <a class="inline" href="https://suleymanmercan.is-a.dev/#projects">Tüm projeler <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="featured">
+        <article class="project">
+          <div class="row">
+            <svg class="icon mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M2 11h5l2-4 4 8 2-4h7M12 18v3M8 21h8"/></svg>
+            <span class="meta">Go · DuckDB</span>
+          </div>
+          <h3>Sentinel</h3>
+          <p>Linux sunucularını, Docker konteynerlerini ve systemd servislerini izliyor. API ve izleme paneli tek bir Go uygulamasında çalışıyor. Eşik aşımlarında Telegram’a uyarı gönderiyor.</p>
+          <div class="project-links"><a class="inline" href="https://github.com/slymanmrcan/sentinel">Kaynak kodu <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </article>
+        <article class="project">
+          <div class="row">
+            <svg class="icon mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg>
+            <span class="meta">Go · Linux · macOS</span>
+          </div>
+          <h3>shmate</h3>
+          <p>SSH oturumunda yazdığın komutu kaybetmeden dosyalara, açık portlara ve bellek kullanımına bakabilirsin. Canlı sunucular için salt okunur bir modu da var.</p>
+          <div class="project-links">
+            <a class="inline" href="https://slymanmrcan.github.io/shmate/">Demoyu dene <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="inline" href="https://github.com/slymanmrcan/shmate">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </article>
-
-        <article class="panel section" style="--d: 0.17s;">
-          <h2>Experience</h2>
-          <div class="timeline">
-            <div class="job one">
-              <h3>Yazilim Gelistirici - Logiting Teknoloji</h3>
-              <small>09/2021 - 05/2022 | Konya</small>
-              <p>Backend ve frontend projelerinde aktif rol aldim. API gelistirme, veri yonetimi ve surec iyilestirmelerinde calistim.</p>
-            </div>
-            <div class="job two">
-              <h3>Stajyer - Karayollari Genel Mudurlugu</h3>
-              <small>01/2019 - 02/2019 | Konya</small>
-              <p>Ag ve donanim odakli altyapi sureclerinde saha deneyimi kazandim.</p>
-            </div>
+        <article class="project">
+          <div class="row">
+            <svg class="icon mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21ZM9 8h6m-6 4h3"/></svg>
+            <span class="meta">.NET 10 · PostgreSQL</span>
           </div>
-        </article>
-
-        <article class="panel section" style="--d: 0.21s;">
-          <h2>Projects</h2>
-
-          <div class="project">
-            <div class="project-top">
-              <strong class="project-name">eduCenter</strong>
-              <span class="project-state">Commercial / Private</span>
-            </div>
-            <p>Kurum odakli ogrenci yonetimi platformu: kayit, odeme, sinav surecleri ve raporlama.</p>
-            <div class="chips">
-              <span class="chip">.NET Core</span>
-              <span class="chip">REST API</span>
-              <span class="chip">PostgreSQL</span>
-            </div>
-          </div>
-
-          <div class="project">
-            <div class="project-top">
-              <strong class="project-name">github-infra</strong>
-              <span class="project-state">Open Source</span>
-            </div>
-            <p>Terraform ile GitHub repo otomasyonu ve standart altyapi kurulumu.</p>
-            <div class="chips">
-              <span class="chip">Terraform</span>
-              <span class="chip">GitHub API</span>
-              <span class="chip">IaC</span>
-            </div>
-          </div>
-
-          <div class="project">
-            <div class="project-top">
-              <strong class="project-name">PrivFlow</strong>
-              <span class="project-state">Internal / Private</span>
-            </div>
-            <p>Rol bazli kurumsal geri bildirim akislarina odaklanan ic platform.</p>
-            <div class="chips">
-              <span class="chip">ASP.NET Core</span>
-              <span class="chip">Clean Architecture</span>
-              <span class="chip">RBAC</span>
-            </div>
-          </div>
+          <h3>TahsilEt</h3>
+          <p>Küçük işletmeler teklif, taksit ve tahsilatlarını tek yerden takip ediyor. Teklif kabul edilince iş, alacak ve kapora kayıtları tek bir veritabanı işleminde oluşuyor.</p>
+          <div class="project-links"><a class="inline" href="https://tahsilet.is-app.com/">Uygulamayı aç <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </article>
       </div>
-
-      <aside class="col">
-        <article class="panel section" style="--d: 0.14s;">
-          <h2>Stack Radar</h2>
-          <div class="radar">
-            <div class="bar-row">
-              <div class="bar-head"><span>.NET Core / API</span><span>Primary</span></div>
-              <div class="bar"><i style="width: 92%"></i></div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-head"><span>DevOps / CI-CD</span><span>Primary</span></div>
-              <div class="bar"><i style="width: 88%"></i></div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-head"><span>Go Services</span><span>Growing</span></div>
-              <div class="bar"><i style="width: 70%"></i></div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-head"><span>React</span><span>Supporting</span></div>
-              <div class="bar"><i style="width: 64%"></i></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="panel section" style="--d: 0.18s;">
-          <h2>Toolbelt</h2>
-          <div class="tag-wall">
-            <span class="tag" style="--r:-2deg;">Docker</span>
-            <span class="tag" style="--r:2deg;">GitHub Actions</span>
-            <span class="tag" style="--r:-1deg;">Linux</span>
-            <span class="tag" style="--r:2deg;">Terraform</span>
-            <span class="tag" style="--r:-2deg;">PostgreSQL</span>
-            <span class="tag" style="--r:1deg;">Redis</span>
-            <span class="tag" style="--r:-1deg;">Nginx</span>
-            <span class="tag" style="--r:2deg;">Git</span>
-          </div>
-        </article>
-
-        <article class="panel section" style="--d: 0.22s;">
-          <h2>Contact</h2>
-          <ul class="contact">
-            <li><strong>Location</strong><span>Turkey</span></li>
-            <li><strong>E-mail</strong><span>slymanmrcan@gmail.com</span></li>
-            <li><strong>LinkedIn</strong><span>linkedin.com/in/slymanmrcan</span></li>
-            <li><strong>GitHub</strong><span>github.com/slymanmrcan</span></li>
-          </ul>
-        </article>
-      </aside>
+      <article class="story">
+        <div>
+          <div class="eyeline">Stokio · Entegrasyon testi</div>
+          <h3>Son ürünü 50 kişi aynı anda isterse ne olur?</h3>
+        </div>
+        <p>Depoda tek ürün varken API’ye 50 eşzamanlı çıkış isteği gönderdim. <strong>Yalnızca bir istek onaylandı.</strong> Stok miktarı onaylı hareketlerden hesaplanıyor. Hatalı işlemler geçmişi silmeden ters kayıtla düzeltilebiliyor.</p>
+      </article>
+      <details>
+        <summary>Diğer projeler</summary>
+        <ul class="more">
+          <li>
+            <h3>HomeSense</h3>
+            <p>ESP32’den gelen sıcaklık, nem ve basınç ölçümlerini alan .NET API’si, aynı veriyi iki kez kaydetmiyor ve cihazın sınırları aşıldığında uyarı üretiyor.</p>
+            <div class="project-links"><a class="inline" href="https://github.com/slymanmrcan/homesense-iot">ESP32 kodu ↗</a><a class="inline" href="https://github.com/slymanmrcan/homesense-backend">API kodu ↗</a></div>
+          </li>
+          <li>
+            <h3>TechFeed</h3>
+            <p>Go ile yazdığım servis RSS kaynaklarını tarıyor, yeni haberleri PostgreSQL’e kaydediyor ve Telegram ile Zulip kanallarına gönderiyor.</p>
+            <a class="inline" href="https://techfeed.is-app.com/">Haber akışı ↗</a>
+          </li>
+          <li>
+            <h3>QR Menü</h3>
+            <p>Restoranlar ürünleri, görselleri ve porsiyon fiyatlarını Next.js panelinden düzenliyor. ASP.NET Core API’si her işletmenin menüsünü ayrı sunuyor.</p>
+            <a class="inline" href="https://romeovejuliet.cafe/menu">Örnek menü ↗</a>
+          </li>
+          <li>
+            <h3>Bi’Tur</h3>
+            <p>Çark ve bilgi yarışması kampanyalarında ödül sınırlarını sunucuda uyguladım. Kasada aynı kuponun tekrar kullanılmasını engelledim.</p>
+            <a class="inline" href="https://bitur-app.is-app.com/">İşletme paneli ↗</a>
+          </li>
+          <li>
+            <h3>Hayat Sinyali</h3>
+            <p>Yalnız yaşayanlar için geliştirilen uygulamanın .NET bildirim servisini yazdım. Kullanıcı zamanında yanıt vermezse seçtiği kişilere e-posta gönderiliyor.</p>
+            <a class="inline" href="https://play.google.com/store/apps/details?id=com.smtechlab.hayatsinyali">Google Play ↗</a>
+          </li>
+          <li>
+            <h3>eduCenter</h3>
+            <p>Özel ders programı, yoklama ve sınav sonuçları için API’ler geliştirdim. PostgreSQL işlem kilitleriyle öğretmen ve öğrenci takvimlerinde çakışmaları önledim.</p>
+          </li>
+          <li>
+            <h3>LaunchCMS</h3>
+            <p>Birden fazla sitenin yazılarını, sayfalarını ve medya dosyalarını yöneten bir API geliştirdim. Aynı adres yolunu kullanan sitelerin içeriğini birbirinden ayırdım.</p>
+          </li>
+          <li>
+            <h3>PrivFlow</h3>
+            <p>Kurum içi geri bildirimlerin ilgili ekiplere iletildiği, erişim yetkilerinin kullanıcı rolüne göre belirlendiği bir uygulama geliştirdim.</p>
+          </li>
+          <li>
+            <h3>Apartman Yönetimi</h3>
+            <p>Sabit tutara veya arsa payına göre aidat hesaplayan bir servis yazdım. Kısmi ve tam ödemeleri daire bakiyesi ile gelir defterine aynı işlemde yansıttım.</p>
+          </li>
+          <li>
+            <h3>Dernek Yönetimi</h3>
+            <p>Üyelik, aidat ve etkinlik takibi için servisler geliştirdim. PostgreSQL’de satır düzeyinde güvenlik kurallarıyla her derneğin erişimini kendi kayıtlarıyla sınırladım.</p>
+          </li>
+        </ul>
+      </details>
     </section>
 
-    <footer>
-      <span>visual mode: brutalist board</span>
-      <span>focus: backend reliability + devops delivery</span>
-    </footer>
+    <section id="experience" class="split">
+      <h2>Deneyim<span>.</span></h2>
+      <div>
+        <article class="item">
+          <div class="row"><h3>Bağımsız yazılım geliştirici</h3><span class="meta">2024 – Bugün</span></div>
+          <p>Küçük işletmeler ve eğitim kurumları için .NET ve PostgreSQL tabanlı uygulamalar geliştiriyorum. Tekrarlanan ödeme istekleri, ders çakışmaları ve kurumlar arası veri erişimi için entegrasyon testleri yazıyorum.</p>
+          <p>Servisleri GitHub Actions ve Docker Compose ile Linux sunucularına dağıtıyorum. Prometheus ve Grafana ile metrikleri izliyor, sorunları Loki’deki uygulama günlükleriyle inceliyorum.</p>
+        </article>
+        <article class="item">
+          <div class="row"><h3>Logiting Teknoloji · Yazılım geliştirici</h3><span class="meta">Eyl 2021 – May 2022</span></div>
+          <p>.NET Core ile REST API’leri geliştirdim ve web arayüzlerine bağladım. SQL Server’da veritabanı şemaları tasarladım ve sorgu performansını iyileştirdim.</p>
+        </article>
+        <article class="item">
+          <div class="row"><h3>Karayolları Genel Müdürlüğü · Stajyer</h3><span class="meta">Oca – Şub 2019</span></div>
+          <p>Konya’da ağ altyapısı ve donanım üzerine saha çalışmalarına katıldım.</p>
+        </article>
+        <div class="item">
+          <h3>Eğitim</h3>
+          <p>Necmettin Erbakan Üniversitesi · Matematik ve Bilgisayar Bilimleri, lisans (2018–2021)</p>
+          <p>Konya Teknik Üniversitesi · Bilgisayar Programcılığı, ön lisans (2015–2018)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="opensource" class="split">
+      <h2>Açık kaynak<span>.</span></h2>
+      <div>
+        <article class="item">
+          <h3><a class="inline" href="https://github.com/integrations/terraform-provider-github/pull/3347">Terraform GitHub Provider #3347 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+          <p>Birden fazla veri kaynağının günlük kayıtlarını <code>tflog</code> ile yapılandırılmış hale getirdim. Değişiklik Haziran 2026’da projeye dahil edildi.</p>
+        </article>
+        <article class="item">
+          <h3><a class="inline" href="https://github.com/golang/go/pull/78824">Go #78824 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+          <p><code>net</code> paketinin sürüm notlarında <code>UnixConn</code>, <code>io.EOF</code> ve <code>net.OpError</code> için eksik dokümantasyon bağlantılarını eklemeyi önerdim.</p>
+        </article>
+        <article class="item">
+          <h3><a class="inline" href="https://github.com/Bilgisayar-Kavramlari-Toplulugu/github-infra">github-infra <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+          <p>Bilgisayar Kavramları Topluluğu’nun GitHub depolarını, ekiplerini ve erişim yetkilerini Terraform ile yönettiği açık kaynak projesi.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="split contact">
+      <h2>İletişim<span>.</span></h2>
+      <div class="row">
+        <a class="inline" href="mailto:slymanmrcan@gmail.com">slymanmrcan@gmail.com</a>
+        <a class="button" href="https://linkedin.com/in/slymanmrcan">LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
   </main>
+  <footer>
+    <a href="https://suleymanmercan.is-a.dev/">suleymanmercan.is-a.dev ↗</a>
+    <a href="#top">Başa dön ↑</a>
+  </footer>
 </body>
 </html>

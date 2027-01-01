@@ -1,89 +1,43 @@
-
-# Süleyman Mercan 
-`Cloud & DevOps Practitioner` · `Backend Dev`  
-`Turkey (UTC+3)`
-
-> I build infrastructure that defends itself, observes itself, and deploys itself.
-
-<p>
-  <a href="https://github.com/slymanmrcan"><img alt="followers" src="https://img.shields.io/github/followers/slymanmrcan?style=flat-square"></a>
-  <a href="https://github.com/slymanmrcan?tab=stars"><img alt="stars" src="https://img.shields.io/github/stars/slymanmrcan?style=flat-square"></a>
-  <a href="https://linkedin.com/in/slymanmrcan"><img alt="linkedin" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
-  <a href="mailto:slymanmrcan@gmail.com"><img alt="email" src="https://img.shields.io/badge/Email-slymanmrcan%40gmail.com-222?style=flat-square&logo=gmail&logoColor=white"></a>
-  <a href="https://slymanmrcan.github.io/terminal"><img alt="portfolio" src="https://img.shields.io/badge/Portfolio-terminal-222?style=flat-square&logo=gnometerminal&logoColor=white"></a>
-</p>
-
----
-
-## Runtime Snapshot
-```txt
-role      : Cloud & DevOps Practitioner / Backend Engineer
-location  : Turkey (UTC+3)
-focus     : OCI infrastructure, Docker, CI/CD, Go services
-principle : manual is error
-```
-
-## Engineering Playbook
-
-- Provision hardened servers from scratch — firewall, SSH, Fail2ban, zero trust by default.
-- Containerize everything, automate the rest with GitHub Actions.
-- Keep infra observable: metrics, logs, and runbooks before anything breaks.
-- Write backend services that survive production, not only demo traffic.
-
----
-
-## Project Ledger
-
-### [`techfeed`](https://techfeed.is-app.com) — RSS Aggregator (Go · Live)
-Backend service written in Go that fetches, parses and serves RSS feeds with title-based filtering.  
-Deployed on Oracle Cloud VPS · Docker Compose · Nginx · SSL (Certbot)
-
-### [`github-infra`](https://github.com/Bilgisayar-Kavramlari-Toplulugu/github-infra) — Terraform GitHub Manager (Open Source)
-Manages GitHub organization repositories, teams, permissions and members entirely through Terraform IaC.  
-Contributors define projects via `terraform.tfvars` — repos are auto-provisioned with standardized docs and access controls.
-
-### [`server-guide`](https://suleymanmrcn.github.io/server-guide/) — VPS Hardening Handbook (Open Source Docs)
-Production-ready server setup handbook: OS hardening, 15-layer defense strategy, Docker security, Nginx, Prometheus/Grafana and emergency runbooks.
-
-### `eduCenter` — Student Management Platform (Private)
-Backend-first platform for institutions: enrollment, payments, exam workflows, reporting modules.
-
-### `PrivFlow` — Corporate Feedback Platform (Private)
-Role-based feedback system with secure workflow design.
-
-### [`qr-menu`](https://qr-menu.is-app.com) — QR Menu Platform (Private)
-Digital QR menu system designed for cafes and restaurants with a mobile-first customer experience and admin management panel.
-Includes category and product management, image uploads, ordering support, customizable branding/themes and responsive UI architecture.
-Built with ASP.NET Core · Next.js · Docker · Nginx · PostgreSQL
-
----
-
-## Stack
-
-<p>
-  <img src="https://skillicons.dev/icons?i=go,dotnet,react,postgres,docker,terraform,githubactions,linux,nginx,git,aws,cloudflare&perline=12" alt="skills">
-</p>
-
----
-
-## GitHub Analytics
+<a href="https://slymanmrcan.github.io/slymanmrcan/">
+  <img src="./assets/profile.svg" width="100%" alt="Süleyman Mercan · Backend Developer · C# / .NET, Go and Linux">
+</a>
 
 <p align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=slymanmrcan&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&cache_seconds=86400" alt="GitHub stats">
-  <img width="49%" src="https://streak-stats.demolab.com?user=slymanmrcan&theme=tokyonight&hide_border=true" alt="GitHub streak">
+  <a href="https://slymanmrcan.github.io/slymanmrcan/"><strong>Project index</strong></a> &nbsp;·&nbsp;
+  <a href="https://suleymanmercan.is-a.dev/">Portfolio</a> &nbsp;·&nbsp;
+  <a href="https://suleymanmercan.is-a.dev/cv/">CV (TR)</a> &nbsp;·&nbsp;
+  <a href="https://linkedin.com/in/slymanmrcan">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:slymanmrcan@gmail.com">Email</a>
 </p>
 
-<p align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=slymanmrcan&theme=tokyonight&hide_border=true&layout=compact&cache_seconds=86400" alt="Top langs">
-  <img width="49%" src="https://github-profile-trophy.vercel.app/?username=slymanmrcan&theme=tokyonight&no-frame=true&row=1&column=4" alt="trophies">
-</p>
+I'm **Süleyman Mercan**, an independent backend developer in Konya, Türkiye. I build **ASP.NET Core** APIs for small businesses and schools, and write **Go** tools for the Linux servers they run on.
 
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=slymanmrcan&theme=tokyo-night&hide_border=true&area=true" alt="activity graph">
+## Tools you can run
 
----
+| Project | What it does |
+| :--- | :--- |
+| [**Sentinel**](https://github.com/slymanmrcan/sentinel) | Monitor Linux hosts, Docker containers and systemd services. One Go binary serves the dashboard and API, stores metrics in DuckDB and sends Telegram alerts. |
+| [**shmate**](https://github.com/slymanmrcan/shmate) | Check files, listening ports and memory over SSH without losing the command you're typing. [Try the interactive demo →](https://slymanmrcan.github.io/shmate/) |
+| [**HomeSense**](https://github.com/slymanmrcan/homesense-iot) | An ESP32 reports temperature, humidity and pressure. The [.NET backend](https://github.com/slymanmrcan/homesense-backend) filters out duplicate readings and sends alerts when values cross a threshold. |
 
-## Contact
+## When requests overlap
 
-- LinkedIn: [linkedin.com/in/slymanmrcan](https://linkedin.com/in/slymanmrcan)
-- E-mail: slymanmrcan@gmail.com
-- Portfolio: [slymanmrcan.github.io/terminal](https://slymanmrcan.github.io/terminal)
+**Stokio** · With one unit left in stock, I sent **50 simultaneous requests** to ship it. My integration test confirmed that exactly one succeeded.
+
+[**TahsilEt**](https://tahsilet.is-app.com/) · When I retried the same payment request concurrently, the ledger recorded a single payment.
+
+**eduCenter** · I used PostgreSQL transaction locks to prevent two lessons from booking the same teacher or student at the same time.
+
+[More projects](https://suleymanmercan.is-a.dev/#projects) &nbsp;·&nbsp; [TechFeed](https://techfeed.is-app.com/) &nbsp;·&nbsp; [QR Menu](https://romeovejuliet.cafe/menu) &nbsp;·&nbsp; [Bi’Tur](https://bitur-app.is-app.com/)
+
+## Open source
+
+- [Terraform GitHub Provider · #3347](https://github.com/integrations/terraform-provider-github/pull/3347) — Migrated several data sources to structured logging with `tflog`. Merged in June 2026.
+- [Go · #78824](https://github.com/golang/go/pull/78824) — Proposed links to `UnixConn`, `io.EOF` and `net.OpError` in the release notes for the `net` package.
+- [github-infra](https://github.com/Bilgisayar-Kavramlari-Toplulugu/github-infra) — Terraform configuration for repositories, teams and permissions in the Bilgisayar Kavramları community.
+
+## Deployment and monitoring
+
+I test APIs with **xUnit** and **WebApplicationFactory**, deploy with **GitHub Actions** and **Docker Compose**, and run services behind **Nginx**. When an alert fires, I use **Prometheus** metrics, **Grafana** dashboards and **Loki** logs to trace the problem.
+
+[Download my CV (PDF, Turkish)](https://suleymanmercan.is-a.dev/cv/public/cv.pdf) &nbsp;·&nbsp; [slymanmrcan@gmail.com](mailto:slymanmrcan@gmail.com)
