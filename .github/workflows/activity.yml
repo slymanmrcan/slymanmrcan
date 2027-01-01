@@ -1,0 +1,38 @@
+name: Refresh profile stats
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: profile-stats
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Render GitHub activity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/activity.py "$RUNNER_TEMP"
+      - name: Publish only the two images on profile-stats
+        run: |
+          if git ls-remote --exit-code --heads origin profile-stats; then
+            git fetch --depth=1 origin profile-stats
+            git switch -c profile-stats FETCH_HEAD
+          else
+            git switch --orphan profile-stats
+          fi
+          cp "$RUNNER_TEMP/activity.svg" "$RUNNER_TEMP/activity-compact.svg" .
+          git add activity.svg activity-compact.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh public profile stats"
+          git push origin HEAD:refs/heads/profile-stats
